@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reverse-engineer-anything"
-version = "0.1.0"
+version = "0.2.0"
 description = "Reverse Engineer Anything — drop in any file, app, or website and get a clear breakdown of how it works, what it's built from, and how to rebuild it."
 readme = "README.md"
 requires-python = ">=3.10"

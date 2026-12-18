@@ -40,3 +40,6 @@ htmlcov/
 # Local analysis output
 output/
 *.log
+
+# Secrets — never commit these
+.env

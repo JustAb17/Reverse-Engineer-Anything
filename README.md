@@ -30,6 +30,33 @@ Analyse a website (public pages only):
 rea analyse https://example.com
 ```
 
+## AI explanation (AgentRouter, v0.2)
+
+The local analyser maps the files. With `--explain`, REA also asks
+AgentRouter to explain the result in plain language and suggest a rebuild plan.
+
+```bash
+export AGENTROUTER_API_KEY="sk-paste-your-key-here"
+rea analyse ./examples --explain
+rea check-ai
+```
+
+Get a key at AgentRouter console → Tokens (agentrouter.org). The key is
+read only from the environment — never put it in code, and never commit
+`.env`. Copy `.env.example` to `.env` if you want it on disk.
+
+How it works under the hood: `src/reverse_engineer_anything/ai.py`
+calls the OpenAI-compatible endpoint `https://agentrouter.org/v1/chat/completions`,
+with the model from `$AGENTROUTER_MODEL` (default `deepseek-v4.1-flash`).
+AgentRouter only accepts known client User-Agents, so REA sends
+`claude-cli/2.0.0 (external, cli)`, as its public guides do.
+
+Know the limits: AgentRouter is a community-run relay, not Anthropic or
+OpenAI. Claude / GPT capacity comes in daily batches — if a pool is empty
+you get a 402, and you wait or pick another model. Credits are earned
+($25 daily check-in), there is no top-up. If `--explain` fails, REA still
+prints the local analysis and says why the AI step failed.
+
 ## How it works
 
 1. **Collect** — read the file, folder, or page you point it at.
@@ -46,21 +73,25 @@ See `src/reverse_engineer_anything/analyzer.py` for the current analyser.
 .
 ├── README.md
 ├── LICENSE
+├── .env.example
 ├── pyproject.toml
 ├── src/
 │   └── reverse_engineer_anything/
 │       ├── __init__.py
+│       ├── ai.py
 │       ├── analyzer.py
 │       └── cli.py
 └── examples/
-    └── README.md
+    ├── README.md
+    └── first-analysis.md
 ```
 
 ## Roadmap
 
-- [ ] File-type and language detection
+- [x] File-type and language detection
+- [x] Website structure analysis
+- [x] AI explanation via AgentRouter (`rea analyse --explain`)
 - [ ] Dependency and import mapping
-- [ ] Website structure analysis
 - [ ] Binary / APK overview (metadata only, no decompilation of protected code)
 - [ ] Export a rebuild checklist as Markdown
 - [ ] Web UI for drag-and-drop analysis
